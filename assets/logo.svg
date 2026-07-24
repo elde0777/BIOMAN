@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d0d10"/>
+      <stop offset="100%" stop-color="#1a1a20"/>
+    </linearGradient>
+    <linearGradient id="tGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#25F4EE"/>
+      <stop offset="100%" stop-color="#FE2C55"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="192" height="192" rx="44" fill="url(#bg)" stroke="#2a2a32" stroke-width="2"/>
+  <!-- Stylized T echoing a musical/motion note, in TikTok gradient -->
+  <text x="100" y="112" font-family="Helvetica, Arial, sans-serif" font-weight="800" font-style="italic" font-size="98" text-anchor="middle" fill="url(#tGrad)">T</text>
+  <!-- small motion accent (nods to TikTok's duotone note glyph) -->
+  <path d="M138 60 q18 4 20 24" stroke="#25F4EE" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.9"/>
+  <path d="M142 66 q14 3 15 18" stroke="#FE2C55" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.7"/>
+  <!-- wordmark -->
+  <text x="100" y="150" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="26" text-anchor="middle" fill="#ffffff">biocoop</text>
+  <!-- three small dots echoing the original app icon's colored dots, restyled -->
+  <circle cx="80" cy="163" r="4.5" fill="#25F4EE"/>
+  <circle cx="100" cy="163" r="4.5" fill="#FE2C55"/>
+  <circle cx="120" cy="163" r="4.5" fill="#F4C542"/>
+</svg>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Bioman — Performances TikTok</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="app-header">
+    <img src="assets/logo.svg" alt="Bioman" class="logo">
+    <div class="header-text">
+      <h1>Bioman</h1>
+      <p>Planning &amp; performances TikTok</p>
+    </div>
+  </header>
+
+  <main class="content" id="content">
+
+    <!-- ===================== CALENDRIER ===================== -->
+    <section class="tab-panel" id="panel-calendrier">
+      <div class="card calendar-card">
+        <div class="calendar-nav">
+          <button class="icon-btn" id="prevMonth" aria-label="Mois précédent">&#8249;</button>
+          <div class="month-year">
+            <select id="monthSelect"></select>
+            <select id="yearSelect"></select>
+          </div>
+          <button class="icon-btn" id="nextMonth" aria-label="Mois suivant">&#8250;</button>
+        </div>
+
+        <div class="legend-counts" id="legendCounts"></div>
+
+        <div class="weekdays">
+          <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+        </div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+
+        <div class="legend">
+          <span class="legend-item"><i class="dot dot-red"></i> Non publié</span>
+          <span class="legend-item"><i class="dot dot-orange"></i> Programmé</span>
+          <span class="legend-item"><i class="dot dot-green"></i> Publié</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== STATISTIQUES ===================== -->
+    <section class="tab-panel hidden" id="panel-stats">
+      <div class="card">
+        <h2 class="card-title"><span class="icon">&#128202;</span> Vue d'ensemble</h2>
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="stat-icon">&#128065;</div>
+            <div class="stat-value" id="totalVues">0</div>
+            <div class="stat-label">vues cumulées</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-icon">&#10084;&#65039;</div>
+            <div class="stat-value" id="totalLikes">0</div>
+            <div class="stat-label">j'aime cumulés</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-icon">&#128172;</div>
+            <div class="stat-value" id="totalComments">0</div>
+            <div class="stat-label">commentaires</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-icon">&#9889;</div>
+            <div class="stat-value" id="engagementRate">0%</div>
+            <div class="stat-label">taux d'engagement</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-icon">&#9201;&#65039;</div>
+            <div class="stat-value" id="avgRetention">0%</div>
+            <div class="stat-label">rétention moyenne</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title"><span class="icon">&#128203;</span> Statistiques par publication</h2>
+        <p class="card-subtitle">Renseigne les vues, j'aime, commentaires, rétention et l'heure réelle de publication pour chaque post.</p>
+        <div id="postsList" class="posts-list"></div>
+      </div>
+    </section>
+
+    <!-- ===================== GRAPHIQUES ===================== -->
+    <section class="tab-panel hidden" id="panel-graphs">
+      <div class="card">
+        <h2 class="card-title"><span class="icon">&#128200;</span> Évolution par publication</h2>
+        <canvas id="evolutionChart" height="220"></canvas>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title"><span class="icon">&#9201;&#65039;</span> Rétention par publication</h2>
+        <canvas id="retentionChart" height="220"></canvas>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title"><span class="icon">&#9889;</span> Vues moyennes par heure de publication</h2>
+        <canvas id="hourChart" height="220"></canvas>
+        <p class="insight" id="bestHourInsight"></p>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title"><span class="icon">&#128209;</span> Tableau récapitulatif</h2>
+        <div class="table-wrap">
+          <table id="statsTable">
+            <thead>
+              <tr>
+                <th>Date</th><th>Titre</th><th>Heure</th><th>Vues</th><th>J'aime</th><th>Comm.</th><th>Rétention</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="tabbar">
+    <button class="tab-btn active" data-tab="calendrier">
+      <span class="tab-icon">&#128197;</span>
+      <span>Calendrier</span>
+    </button>
+    <button class="tab-btn" data-tab="stats">
+      <span class="tab-icon">&#128200;</span>
+      <span>Statistiques</span>
+    </button>
+    <button class="tab-btn" data-tab="graphs">
+      <span class="tab-icon">&#128201;</span>
+      <span>Graphiques</span>
+    </button>
+  </nav>
+</div>
+
+<!-- ===================== MODAL: EDIT POST ===================== -->
+<div class="modal-overlay hidden" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modalDate">21 juillet</h3>
+      <button class="icon-btn" id="closeModal">&times;</button>
+    </div>
+
+    <label class="field-label">Titre de la publication</label>
+    <input type="text" id="postTitle" placeholder="Ex : Chassé-croisé juillet / août">
+
+    <label class="field-label">Statut</label>
+    <div class="segmented" id="statusSegmented">
+      <button class="seg-btn" data-status="nonpublie">À faire</button>
+      <button class="seg-btn" data-status="programme">Programmé</button>
+      <button class="seg-btn" data-status="publie">Publié</button>
+    </div>
+
+    <div class="field-row">
+      <div>
+        <label class="field-label">&#128064; Vues</label>
+        <input type="number" id="postVues" min="0" placeholder="0">
+      </div>
+      <div>
+        <label class="field-label">&#10084;&#65039; J'aime</label>
+        <input type="number" id="postLikes" min="0" placeholder="0">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div>
+        <label class="field-label">&#128172; Commentaires</label>
+        <input type="number" id="postComments" min="0" placeholder="0">
+      </div>
+      <div>
+        <label class="field-label">&#9201;&#65039; Rétention (%)</label>
+        <input type="number" id="postRetention" min="0" max="100" placeholder="0">
+      </div>
+    </div>
+
+    <label class="field-label">&#128337; Heure de publication</label>
+    <input type="time" id="postHour" value="11:00">
+
+    <button class="save-btn" id="saveBtn">&#128190; Enregistrer les chiffres</button>
+    <button class="delete-btn hidden" id="deleteBtn">Supprimer cette publication</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
